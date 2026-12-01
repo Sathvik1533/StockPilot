@@ -67,28 +67,25 @@ A feature is done only when acceptance criteria are met, tests are added and run
 - **Beginner-friendly explanations:** Explain technical decisions, trade-offs, data flows, and architectural changes in clear, beginner-friendly language (avoiding unexplained jargon) so non-specialist stakeholders can follow and review every choice.
 - **Approval before architecture or foundation changes:** Do not change confirmed product foundation decisions (`docs/01-product/FOUNDATION_DECISIONS.md`) or established architecture decisions (`docs/03-architecture/ARCHITECTURE_DECISIONS.md`, `docs/03-architecture/SYSTEM_DESIGN.md`) without first explaining the reason, documenting alternatives in an ADR (`docs/templates/ADR_TEMPLATE.md`), and obtaining explicit human approval.
 
-## Mandatory Git workflow and branch protection
+## Mandatory Git workflow and branch protection (GitHub Flow)
 
 ### 1. Branch strategy
-- `main`: stable and approved code only (protected branch).
-- `develop`: integration branch where approved features are combined.
-- `feature/<feature-name>`: isolated development for a single approved feature.
-- `fix/<issue-name>`: bug fixes.
-- `hotfix/<issue-name>`: urgent production fixes.
-- `release/<version>`: release preparation and testing when needed.
+- `main`: stable default branch. **Never commit directly to `main`.** All changes must go through a Pull Request.
+- `feature/<name>`: isolated branch for a single approved feature.
+- `fix/<name>`: bug fixes.
+- `docs/<name>`: documentation updates.
+- `chore/<name>`: repository maintenance, tooling, or CI updates.
+- Do not introduce a separate `develop` integration branch unless the project later has a documented need for one.
 
-### 2. Feature isolation and pull requests
-- Never commit application implementation directly to `main` or `develop`.
-- For every independently implementable feature:
-  1. Start from the latest `develop` branch and pull the latest changes.
-  2. Create a dedicated `feature/<feature-name>` branch and implement only that approved feature scope.
-  3. Run relevant tests, linting, and type checks, and review `git diff` before committing.
-  4. Commit with clear messages, push the feature branch, and open a pull request targeting `develop`.
-  5. Wait for explicit human review and approval before merging.
-- Every pull request must include: feature description, problem solved, files changed, technical implementation summary, tests executed and results, screenshots (for UI changes), known limitations, and documentation updates if required.
-- After human approval: merge into `develop`, verify integration build and tests, delete the merged feature branch, and update `STATUS.md` and `CHANGELOG.md` as appropriate.
-- Only merge `develop` into `main` (directly or via `release/<version>`) when a release is reviewed and approved.
+### 2. Feature isolation, commits, and pull requests
+- Start every task from the latest `main` branch and create a dedicated isolated branch.
+- Follow **Conventional Commits** (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `refactor(scope): ...`, `chore: ...`, `ci: ...`). Keep commits logical and descriptive; never create artificial commits.
+- Run relevant tests, linting, and type checks, and review `git diff` before committing.
+- Open Pull Requests using `.github/PULL_REQUEST_TEMPLATE.md` (requiring problem description, scope, implementation summary, tests performed, screenshots when relevant, known limitations, and documentation impact).
+- Wait for explicit project-owner review and approval before merging, then delete the merged branch and update `STATUS.md` and `CHANGELOG.md` as appropriate.
+- Follow all contribution and security standards in `CONTRIBUTING.md` and `SECURITY.md`.
 
-### 3. Strict Git prohibitions and beginner-friendly guidance
-- Never make feature changes directly on `main`, bypass required reviews, force-push shared branches, overwrite/discard another feature's work, merge failing/unreviewed changes, create overlapping branches for the same feature without a clear reason, self-approve PRs, or claim completion without tests and review.
-- Explain every branch, commit, pull request, and merge in beginner-friendly language, and obtain explicit project-owner approval before merging PRs.
+### 3. Strict Git prohibitions and human ownership
+- Coding agents may create branches, implement approved tasks, run tests, create commits, open pull requests, and suggest reviews.
+- Coding agents must **not** merge their own changes without explicit project-owner approval, bypass required checks, force-push shared branches, rewrite repository history, commit secrets, claim tests passed without running them, or create unnecessary branches, files, or workflows.
+- Explain every branch, commit, pull request, and merge in beginner-friendly language.

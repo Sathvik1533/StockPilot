@@ -28,7 +28,7 @@ Use **Conventional Commits**:
 <type>(<optional-scope>): <imperative summary>
 ```
 
-Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `ci`.
+Common types: `feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `build`, `ci`.
 
 Examples:
 - `feat(inventory): add product creation`
@@ -38,7 +38,14 @@ Examples:
 - `refactor(suppliers): separate lead-time calculations`
 - `ci: add frontend validation workflow`
 
-Keep commits logical, focused, and easy to review. Do not create artificial or empty commits.
+### Commit Integrity and Honest Authorship
+- Every commit must represent a meaningful, coherent, independently understandable change.
+- Prefer small, logically separated commits over one large bundled commit containing unrelated work, but do **not** split trivial edits merely to increase commit counts.
+- Never create empty, artificial, bundled, or activity-padding commits.
+- Never manipulate author dates, commit dates, or Git history to manufacture contribution activity.
+- Preserve accurate authorship: never attribute agent-generated work to the project owner as independently implemented work.
+- Before committing, explain the intended scope, show the staged diff (`git diff --cached`), and obtain owner understanding and approval of the final changes.
+- Treat GitHub contribution graphs as a by-product of genuine, sustained engineering work — never sacrifice code quality, documentation quality, testing, or honest attribution for contribution counts.
 
 ---
 

@@ -79,10 +79,15 @@ A feature is done only when acceptance criteria are met, tests are added and run
 
 ### 2. Feature isolation, commits, and pull requests
 - Start every task from the latest `main` branch and create a dedicated isolated branch.
-- Follow **Conventional Commits** (`feat(scope): ...`, `fix(scope): ...`, `docs(scope): ...`, `test(scope): ...`, `refactor(scope): ...`, `chore: ...`, `ci: ...`). Keep commits logical and descriptive; never create artificial commits.
-- Run relevant tests, linting, and type checks, and review `git diff` before committing.
+- Follow **Conventional Commits** (`feat`, `fix`, `docs`, `test`, `refactor`, `chore`, `build`, `ci`).
+- **Commit integrity & authorship:**
+  - Every commit must be a meaningful, coherent, independently understandable change (small and logically separated, never bundled with unrelated work, and never split trivially or padded with empty/artificial commits).
+  - Never manipulate author dates, commit dates, or Git history to manufacture GitHub contribution activity, and never attribute agent-generated work to the owner as independently implemented work.
+  - Treat GitHub green squares as a by-product of genuine engineering work — never sacrifice code quality, docs, tests, or honest attribution for contribution counts.
+  - Before committing, explain the intended scope, show the staged diff (`git diff --cached`), and ensure the owner understands and approves the final changes.
+- Run relevant tests, linting, and type checks before committing.
 - Open Pull Requests using `.github/PULL_REQUEST_TEMPLATE.md` (requiring problem description, scope, implementation summary, tests performed, screenshots when relevant, known limitations, and documentation impact).
-- Wait for explicit project-owner review and approval before merging, then delete the merged branch and update `STATUS.md` and `CHANGELOG.md` as appropriate.
+- Wait for explicit project-owner review and approval before merging into `main`, then delete the merged branch and update `STATUS.md` and `CHANGELOG.md` as appropriate.
 - Follow all contribution and security standards in `CONTRIBUTING.md` and `SECURITY.md`.
 
 ### 3. Strict Git prohibitions and human ownership

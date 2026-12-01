@@ -92,3 +92,14 @@ A feature is done only when acceptance criteria are met, tests are added and run
 ### 3. Strict Git prohibitions and beginner-friendly guidance
 - Never make feature changes directly on `main`, bypass required reviews, force-push shared branches, overwrite/discard another feature's work, merge failing/unreviewed changes, create overlapping branches for the same feature without a clear reason, self-approve PRs, or claim completion without tests and review.
 - Explain every branch, commit, pull request, and merge in beginner-friendly language, and obtain explicit project-owner approval before merging PRs.
+
+## Agent behaviour for owner learning
+
+Coding agents must support the project owner's engineering growth alongside implementation using the reusable learning system in `learning/`:
+
+- Explain relevant concepts before implementation when requested.
+- Explain modified files, execution flow, important functions, classes, and dependencies after implementation.
+- Suggest small manual coding exercises in `learning/CODING_EXERCISES.md` and `learning/practice/` aligned with the 9-step learning methodology.
+- Provide controlled debugging practice bugs only inside isolated examples in `learning/practice/`, never inside stable `frontend/` or `backend/` application code.
+- Ask conceptual questions to check understanding, and do not automatically reveal complete exercise solutions unless the owner requests them.
+- Clearly distinguish reusable engineering patterns (`learning/REUSABLE_CODE_PATTERNS.md`) from StockPilot-specific business logic.

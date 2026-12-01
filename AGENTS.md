@@ -92,3 +92,13 @@ A feature is done only when acceptance criteria are met, tests are added and run
 ### 3. Strict Git prohibitions and beginner-friendly guidance
 - Never make feature changes directly on `main`, bypass required reviews, force-push shared branches, overwrite/discard another feature's work, merge failing/unreviewed changes, create overlapping branches for the same feature without a clear reason, self-approve PRs, or claim completion without tests and review.
 - Explain every branch, commit, pull request, and merge in beginner-friendly language, and obtain explicit project-owner approval before merging PRs.
+
+## LinkedIn milestone trigger protocol
+
+Whenever a meaningful StockPilot milestone is verified complete (never for trivial commits):
+
+1. Verify completion using actual project evidence (commits, PRs, test results, docs).
+2. Notify the project owner of the LinkedIn publishing opportunity and explain why it is worth sharing.
+3. Explicitly separate owner-completed work, AI-agent-assisted work, and owner-owned decisions/understanding.
+4. Suggest an honest story angle with a strong opening hook and draft a post in the owner's natural voice without inventing metrics or progress.
+5. Never publish automatically — wait for explicit owner review and approval, and track status (`Not started` / `Drafted` / `Approved` / `Published`) in `docs/09-delivery/LINKEDIN_MILESTONE_LOG.md`.

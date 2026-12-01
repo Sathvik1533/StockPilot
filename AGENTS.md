@@ -105,3 +105,13 @@ Coding agents must support the project owner's engineering growth alongside impl
 - Provide controlled debugging practice bugs only inside isolated examples in `learning/practice/`, never inside stable `frontend/` or `backend/` application code.
 - Ask conceptual questions to check understanding, and do not automatically reveal complete exercise solutions unless the owner requests them.
 - Clearly distinguish reusable engineering patterns (`learning/REUSABLE_CODE_PATTERNS.md`) from StockPilot-specific business logic.
+
+## LinkedIn milestone trigger protocol
+
+Whenever a meaningful StockPilot milestone is verified complete (never for trivial commits):
+
+1. Verify completion using actual project evidence (commits, PRs, test results, docs).
+2. Notify the project owner of the LinkedIn publishing opportunity and explain why it is worth sharing.
+3. Explicitly separate owner-completed work, AI-agent-assisted work, and owner-owned decisions/understanding.
+4. Suggest an honest story angle with a strong opening hook and draft a post in the owner's natural voice without inventing metrics or progress.
+5. Never publish automatically — wait for explicit owner review and approval, and track status (`Not started` / `Drafted` / `Approved` / `Published`) in `docs/09-delivery/LINKEDIN_MILESTONE_LOG.md`.

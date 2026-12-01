@@ -1,0 +1,62 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  repo-hygiene:
+    name: Repository hygiene & governance checks
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Verify required governance and documentation files
+        run: |
+          required_files=(
+            "README.md"
+            "AGENTS.md"
+            "CONTRIBUTING.md"
+            "SECURITY.md"
+            "STATUS.md"
+            "CHANGELOG.md"
+            ".gitignore"
+            "docs/DOCUMENT_INDEX.md"
+          )
+          for f in "${required_files[@]}"; do
+            if [ ! -f "$f" ]; then
+              echo "Missing required file: $f"
+              exit 1
+            fi
+          done
+          echo "All required governance files are present."
+
+      - name: Check for tracked secrets, local databases, or private keys
+        run: |
+          tracked_sensitive=$(git ls-files | grep -E '(^\.env($|\.)|(\.sqlite3?|\.db|\.pem|\.key|\.p12)$)' | grep -vE '^\.env\.(example|template)$' || true)
+          if [ -n "$tracked_sensitive" ]; then
+            echo "Forbidden sensitive or database files tracked in Git:"
+            echo "$tracked_sensitive"
+            exit 1
+          fi
+
+          if git grep -nE 'BEGIN (RSA|EC|OPENSSH|DSA|PGP) PRIVATE KEY' -- ':!.github/workflows/ci.yml' >/dev/null 2>&1; then
+            echo "Private key material detected in tracked files."
+            exit 1
+          fi
+          echo "No tracked secret files, local databases, or private keys found."
+
+  # Note: Frontend (ESLint, TypeScript check, Next.js production build, tests)
+  # and Backend (Python formatting/linting, Django check, migration check,
+  # unit/API tests) jobs will be added to this workflow in Milestone M3 once
+  # frontend/ and backend/ projects are initialised.

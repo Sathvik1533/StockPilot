@@ -2,6 +2,22 @@
 
 **Duration:** Indicative; not a delivery commitment. Re-estimate after foundation decisions and data discovery.
 
+## Recommended vertical-slice build sequence
+
+1. Documentation reconciliation and decision approval *(Current)*.
+2. Public website and clickable product concept.
+3. Product Catalogue & Inventory Foundation (`create product -> opening stock -> view -> adjust -> history`).
+4. Sales order and stock reservation vertical slice (`create order -> availability -> reserve -> fulfil -> dispatch -> history`).
+5. Supplier and procurement foundation.
+6. Supplier delivery capture and stock receipt automation (`capture -> extraction -> matching -> deterministic validation -> human review -> authorised receipt`).
+7. Workflow Automation & Integration improvements.
+8. Reports and reorder intelligence.
+9. Demonstration, user feedback and iteration.
+
+*(Conduct focused discovery alongside development without treating unvalidated assumptions as confirmed requirements.)*
+
+## Original phase breakdown (retained reference)
+
 ## Phase 0 — Discovery and specification
 - Confirm vertical, buyer, geography and initial workflow.
 - Interview target businesses and review anonymized data.

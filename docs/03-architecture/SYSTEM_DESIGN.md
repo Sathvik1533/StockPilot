@@ -81,3 +81,19 @@ Production target: containerized services behind HTTPS reverse proxy/load balanc
 - Duplicate webhook: idempotency record prevents duplicate effect.
 - Worker crash: task retries; operations are idempotent.
 - Partial receipt: record received quantity and leave remaining PO quantity open.
+
+## 10. Cross-cutting workflow automation & resilience
+
+- **Shared infrastructure (no premature generic workflow engine):** Support workflow execution tracking (`workflow_execution_id`, status, trigger, retries, idempotency key) and a human **exception queue** (`pending review`, `failed`, `uncertain`, `mismatch`, `retry`, `escalate`, `resolve`) across inventory, procurement, orders, and integrations.
+- **Adapter boundary:** External channels (spreadsheets, email, WhatsApp, OCR, ERPs) normalize data through explicit adapters before calling core Django business services.
+- **AI-provider independence:** Wrap LLM/OCR calls behind a thin provider interface so models/providers can be swapped without rewriting core business logic; core inventory and order operations must keep working when AI or messaging providers are unavailable.
+
+## 11. Extensibility & future-feature compatibility gate
+
+Before introducing any new feature, module, or integration, assess:
+1. Can it reuse an existing module/service without duplicating domain logic?
+2. Does it require a new domain boundary or data owner?
+3. Does it change API, event, or database contracts (and how is backward compatibility preserved)?
+4. Does it affect tenant isolation, permissions, or approval authority?
+5. What new failure modes, retries, observability (`request_id`, `workflow_execution_id`), and rollback paths does it introduce?
+Prefer additive, backward-compatible changes and feature flags/controlled rollout where practical.

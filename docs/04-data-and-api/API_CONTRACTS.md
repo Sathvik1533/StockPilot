@@ -60,6 +60,18 @@
 - `POST /purchase-orders/{po_id}/send`
 - `POST /purchase-orders/{po_id}/receipts`
 
+### Sales orders and reservations
+- `GET/POST /sales-orders`
+- `GET/PATCH /sales-orders/{order_id}`
+- `POST /sales-orders/{order_id}/reserve`
+- `POST /sales-orders/{order_id}/fulfil`
+- `POST /sales-orders/{order_id}/cancel`
+
+### Workflow exceptions
+- `GET /exceptions`
+- `POST /exceptions/{exception_id}/retry`
+- `POST /exceptions/{exception_id}/resolve`
+
 ### Integrations
 - `POST /webhooks/whatsapp` (provider verification and inbound events)
 - `GET/POST /integrations`

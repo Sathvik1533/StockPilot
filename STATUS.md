@@ -1,9 +1,9 @@
 # Project Status
 
-**Overall status:** Product foundation confirmed; discovery and PRD refinement  
-**Release:** 0.1.0 — specification baseline  
-**Implementation:** Not started  
-**Last updated:** 2026-12-01
+**Overall status:** Product foundation confirmed; consolidated direction reconciled (`0.2.1`)  
+**Release:** 0.2.1 — consolidated specification baseline  
+**Implementation:** Not started (application code not yet created)  
+**Last updated:** 2026-12-02
 
 ## Current state
 

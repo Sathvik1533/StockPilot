@@ -4,14 +4,16 @@ You are implementing StockPilot, a multi-tenant inventory and procurement decisi
 
 ## Mandatory workflow
 
-1. Read `README.md`, `STATUS.md`, `docs/01-product/PRD.md`, `MVP_BOUNDARIES.md`, `docs/03-architecture/SYSTEM_DESIGN.md`, relevant ADRs, `docs/04-data-and-api/DATA_MODEL.md`, and the relevant feature specification.
+1. Read `README.md`, `STATUS.md`, `docs/01-product/PRD.md`, `docs/01-product/MVP_BOUNDARIES.md`, `docs/03-architecture/SYSTEM_DESIGN.md`, relevant ADRs, `docs/03-architecture/DATA_MODEL.md`, and the relevant feature specification.
 2. Before coding, summarize: user problem, acceptance criteria, data ownership, API contract, invariants, failure modes, security/tenant implications, tests, and files to change.
-3. If a requirement is ambiguous or conflicts with another document, stop and ask. Do not invent product policy.
-4. Implement one bounded feature at a time. Do not refactor unrelated modules.
-5. Add tests with the implementation. Include negative, boundary, permission, concurrency and idempotency tests where relevant.
-6. Run the checks you claim to have run. Never state tests pass unless executed and observed.
-7. Update documentation, `STATUS.md`, and `CHANGELOG.md`. Add/update ADRs for material architecture changes.
-8. Work on a feature branch. Do not merge or deploy without human approval.
+3. **Permanent context & consistency check:** Check every task (large or small) against the approved product direction, architecture, AI/deterministic/human boundaries, security, and founder-learning rules. Classify meaningful changes as `Consistent`, `Consistent with conditions`, `Potential conflict`, or `Architecture change required`. Apply rules proportionately: proceed on small consistent tasks, and obtain explicit approval before altering architecture, data ownership, security, business authority, or AI autonomy.
+4. **8-question Automation Test:** Before approving any automation or AI feature, verify: what repetitive work it removes, what AI does, what the backend independently validates, what runs automatically, when an employee intervenes, who approves the final action, how it recovers if AI/integrations fail, and how outcomes are explained afterwards.
+5. **Status honesty & cross-agent continuity:** Never confuse `Approved`, `Proposed`, `Assumption`, `Planned`, `Prototype`, `Implemented`, `Tested`, and `Production-verified`. Always inspect actual files, Git state, and `learning/` records rather than assuming chat memory; leave clear handoff context for any next agent.
+6. Implement one bounded vertical slice at a time. Do not refactor unrelated modules.
+7. Add tests with the implementation. Include negative, boundary, permission, concurrency and idempotency tests where relevant.
+8. Run the checks you claim to have run. Never state tests pass unless executed and observed.
+9. Update documentation, `STATUS.md`, and `CHANGELOG.md`. Add/update ADRs for material architecture changes.
+10. Work on a feature branch. Do not merge or deploy without human approval.
 
 ## Engineering constraints
 

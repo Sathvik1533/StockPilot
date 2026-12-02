@@ -29,9 +29,9 @@ Official links: https://nextjs.org/ ; https://ui.shadcn.com/ ; https://motion.de
 
 ## Three experience layers
 
-1. Marketing website: premium product storytelling and a carefully optimized 3D warehouse hero.
-2. Operational application: clear, fast, data-dense workflows with consistent components.
-3. Warehouse digital twin: interactive 3D representation of actual warehouse locations and capacity data, with 2D fallback.
+1. **Public marketing website:** Next.js + TypeScript + selective Three.js/React Three Fiber hero and lightweight CSS/GSAP workflow storytelling (explaining disconnected workflows, automation + human oversight, and real screenshots once available).
+2. **Operational SaaS application:** Fast, responsive, accessible tables, forms, approval workflows, and exception queues — never weigh down everyday inventory/order screens with decorative 3D effects.
+3. **Warehouse digital twin:** Optional lazy-loaded 3D representation of actual warehouse locations and capacity data, always paired with a 2D fallback.
 
 ## Workflow (adapted from guide)
 

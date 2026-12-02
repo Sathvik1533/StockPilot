@@ -19,7 +19,7 @@
 - Run health checks and smoke/E2E tests.
 - Require human approval for production.
 - Apply backward-compatible migrations.
-- Deploy application/worker versions.
+- Deploy application/worker versions (use feature flags or controlled rollout where helpful for risky workflows).
 - Verify health and key metrics.
 - Roll back application version if necessary; database rollback requires a separately planned safe migration strategy.
 

@@ -34,3 +34,17 @@ Use time-based backtesting, not random train/test split for time series. Compare
 ## Human oversight
 
 Recommendations are advisory. User approval creates procurement intent. High-risk or low-evidence suggestions should be suppressed or marked “insufficient data”.
+
+## AI, Software, and Human Responsibility Contract
+
+| Actor | Responsibility | Strict Boundary |
+|---|---|---|
+| **AI** | Understand unstructured text/docs, extract candidate fields, match SKUs/suppliers, summarize anomalies, recommend & explain | Output is an **input**, never an authoritative transaction; confidence scores alone never authorize sensitive actions |
+| **Deterministic Software** | Validate inputs/schemas, enforce permissions & tenant scope, compute availability/reservations, execute ACID transactions, record audit history | Only authorized application services mutate canonical data |
+| **Human** | Verify physical reality, resolve exceptions/ambiguity, set policies, approve Level 3 sensitive actions (PO approvals, stock corrections, discrepancies) | Retains accountability; routine Level 1 tasks should not create unnecessary approval burden |
+
+## Provider independence & measurable value gate
+
+- Keep external LLM/OCR providers behind an explicit service interface so no critical operation depends on a single vendor; always provide a deterministic/manual fallback when AI is unavailable.
+- Never use an LLM where deterministic rules, SQL queries, or simple statistical baselines are sufficient.
+- Before approving any AI feature, document: (1) current manual process, (2) specific cognitive/repetitive pain, (3) why deterministic automation alone is insufficient, (4) AI contribution, (5) required context, (6) deterministic validation strategy, (7) uncertain/unavailable fallback, (8) automatic vs. (9) human-approved actions, and (10) measurable evaluation metrics (e.g., matching/extraction accuracy, human correction rate, time saved — never claimed before measurement).

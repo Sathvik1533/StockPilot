@@ -6,13 +6,27 @@
 
 ## Vision
 
-Help Indian MSMEs make better inventory and purchasing decisions using the business records they already have, while reducing the manual effort required to reconcile stock, supplier delivery behaviour and warehouse constraints.
+**Connect information. Automate operations. Add intelligence. Empower people.**
+
+Help Indian MSMEs — starting with textile and fabric wholesalers and distributors — connect fragmented business tools, automate repetitive inventory and procurement operations, and make better-informed decisions while preserving human authority.
+
+- **AI** understands and assists.
+- **Automation** reduces repetitive work.
+- **Software** protects accuracy and integrity.
+- **People** make the decisions that need human judgement.
 
 ## Plain-English explanation
 
-StockPilot is a decision-support tool for a business that buys products, stores them and sells or uses them. It combines current stock, recent sales, outstanding purchase orders, supplier delivery history and available storage space to recommend what may need reordering, when, and in what quantity.
+StockPilot is an inventory and procurement operations platform for businesses that buy, store, sell, and distribute goods. Rather than forcing companies to rip and replace every existing ERP, accounting tool, spreadsheet, or messaging app, it connects across existing workflows to reconcile stock, automate routine follow-ups, manage orders and reservations, and surface explainable reorder recommendations.
 
-It does not replace the owner's judgement or existing accounting system. It makes the decision clearer and the follow-up workflow more reliable.
+## Employee-augmentation philosophy
+
+StockPilot is built to make employees more effective, not to position automation as workforce replacement:
+- Reduce repetitive administrative data entry and repeated supplier/order follow-up.
+- Give staff clearer operational visibility and fewer disconnected tasks.
+- Route exceptions, physical verification, customer/supplier relationships, and judgement calls to people.
+- Avoid unnecessary approval friction on harmless background tasks.
+- Never claim that automation guarantees headcount outcomes; the design goal is employee augmentation and operational clarity.
 
 ## Problem
 

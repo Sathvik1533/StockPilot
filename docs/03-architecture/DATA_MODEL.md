@@ -25,12 +25,22 @@
 - StockMovement(id, organization_id, product_id, location_id, movement_type, quantity, UOM, source reference, occurred_at, actor)
 - StockReservation(id, product_id, location_id, quantity, status, reference)
 
+### Sales and fulfilment (conceptual)
+- Customer(id, organization_id, name, contact metadata, status)
+- SalesOrder(id, organization_id, customer_id, status, created_at, promised_dispatch_date)
+- SalesOrderItem(id, sales_order_id, product_id, requested_qty, reserved_qty, fulfilled_qty, UOM)
+- StockReservation(id, organization_id, sales_order_item_id, product_id, location_id, quantity, status, reference)
+
 ### Procurement
 - PurchaseOrder(id, organization_id, supplier_id, status, currency, created_at, expected_date, approved_by)
 - PurchaseOrderLine(id, purchase_order_id, product_id, ordered_qty, received_qty, unit_price, UOM)
 - GoodsReceipt(id, purchase_order_id, received_at, status, external_reference)
 - GoodsReceiptLine(id, goods_receipt_id, PO line, accepted_qty, rejected_qty, reason)
 - SupplierDeliveryObservation(id, supplier_product_id, ordered_at, promised_at, received_at, observed_lead_days, quality flags)
+
+### Workflow automation and exceptions
+- WorkflowExecution(id, organization_id, workflow_type, trigger_source, status, correlation_id, idempotency_key, attempts, started_at, finished_at)
+- ExceptionItem(id, organization_id, workflow_execution_id, category, status, reason, source_ref, assigned_role, resolved_by, resolved_at)
 
 ### Data ingestion
 - ImportBatch(id, organization_id, source_type, filename, checksum, status, created_by)
@@ -59,11 +69,18 @@
 9. UOM conversion must be dimensionally valid; do not convert weight to length without explicit business conversion.
 10. Recommendations retain the input snapshot and algorithm/ruleset version used to generate them.
 
-## Inventory position
+## Inventory position and availability
 
-Do not equate on-hand with available stock. Define and display:
-`inventory_position = on_hand + confirmed_incoming - reserved - backordered_or_allocated`
+Do not equate on-hand with available stock or treat incoming supplier stock as physically available:
+- `available_qty = on_hand - reserved - other_holds`
+- `inventory_position = available_qty + confirmed_incoming - backordered_or_allocated`
 The exact inclusion of draft/unconfirmed purchase orders must be a configurable, documented policy. Avoid double counting incoming quantities.
+
+## Concurrency, idempotency, and schema standard
+
+- **Idempotency** prevents the same logical operation (retried button click, duplicate webhook) from applying twice (`IdempotencyRecord`).
+- **Concurrency control** prevents simultaneous requests from overselling or corrupting balances (`SELECT ... FOR UPDATE` row locking or optimistic `version` checks inside `@transaction.atomic`). Never approve or reserve a sales order from a stale stock read.
+- **15-point entity standard (before writing migrations):** Document business purpose, owning module, primary identity, relationships, required fields, uniqueness/integrity constraints, validation, derived values, state transitions, transaction boundaries, concurrency risks, idempotency, audit requirements, failure/retry behaviour, and test cases.
 
 ## Capacity model
 

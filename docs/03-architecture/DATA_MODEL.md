@@ -72,9 +72,14 @@
 ## Inventory position and availability
 
 Do not equate on-hand with available stock or treat incoming supplier stock as physically available:
-- `available_qty = on_hand - reserved - other_holds`
-- `inventory_position = available_qty + confirmed_incoming - backordered_or_allocated`
-The exact inclusion of draft/unconfirmed purchase orders must be a configurable, documented policy. Avoid double counting incoming quantities.
+- **`on_hand`:** Physical units currently held in warehouse locations, derived/reconciled from posted `StockMovement` records.
+- **`reserved`:** Units committed to open/approved `SalesOrder` items via active `StockReservation` records (not yet dispatched).
+- **`other_holds`:** Units temporarily blocked for damage, inspection, or quarantine (`0` when unused).
+- **`available_qty`:** `on_hand - reserved - other_holds` (incoming supplier stock is never included).
+- **`on_order`:** Quantities on approved/sent supplier `PurchaseOrder` lines not yet received.
+- **`in_transit`:** Shipped supplier or inter-warehouse stock not yet received into warehouse `on_hand` (tracked when shipment notices exist).
+- **`dispatched`:** Units issued out for fulfilled `SalesOrder`s via outbound `StockMovement`s (reducing `on_hand` and releasing the matching `reserved` quantity).
+- **`inventory_position`:** `available_qty + confirmed_incoming - backordered_or_allocated` (where `confirmed_incoming` comes from `on_order` / `in_transit` per documented policy without double counting).
 
 ## Concurrency, idempotency, and schema standard
 

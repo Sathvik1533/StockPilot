@@ -4,17 +4,22 @@
 
 ## Recommended vertical-slice build sequence
 
+### Initial demonstrable product
 1. Documentation reconciliation and decision approval *(Current)*.
-2. Public website and clickable product concept.
-3. Product Catalogue & Inventory Foundation (`create product -> opening stock -> view -> adjust -> history`).
-4. Sales order and stock reservation vertical slice (`create order -> availability -> reserve -> fulfil -> dispatch -> history`).
-5. Supplier and procurement foundation.
-6. Supplier delivery capture and stock receipt automation (`capture -> extraction -> matching -> deterministic validation -> human review -> authorised receipt`).
-7. Workflow Automation & Integration improvements.
-8. Reports and reorder intelligence.
-9. Demonstration, user feedback and iteration.
+2. **Public marketing website & clickable product concept** *(next demonstrable milestone; controlled scope, separate from operational SaaS)*.
+3. **Slice 1 — Product Catalogue & Inventory Foundation** (`create fabric product -> opening stock -> view -> adjustment -> stock history`).
 
-*(Conduct focused discovery alongside development without treating unvalidated assumptions as confirmed requirements.)*
+### MVP vertical slices (incremental)
+4. **Slice 2 — Sales Orders & Stock Reservations** (`create customer order -> availability check -> transactional reserve -> fulfil -> dispatch -> stock history`; strictly incremental, not a full OMS in Slice 1).
+5. **Slice 3 — Supplier & Procurement Foundation** (suppliers, PO lifecycle, partial goods receipts).
+6. **Slice 4 — Supplier Delivery Capture & Stock Receipt Automation** (`capture -> extraction -> matching -> deterministic validation -> human review -> authorised receipt`).
+7. **Cross-cutting Workflow Automation & Exception Queue improvements** (custom application services + justified background jobs first; `n8n` deferred until an actual external workflow justifies it).
+8. **Reports & Reorder Intelligence** (baseline demand, lead-time stats, deterministic reorder + capacity checks).
+9. **Demonstration, user feedback & iteration**.
+
+### Later planned capabilities & validation-dependent items
+- **Later planned:** Advanced 3D warehouse twin, optional `n8n` external orchestration, OCR/LLM enhancements where measured value exists, and `.NET`/SQL Server or ERP adapters (documented boundary only unless a specific pilot customer justifies one).
+- **Requiring parallel customer validation:** Textile SKU/UOM roll-vs-meter rules, physical capacity units, WhatsApp provider/template adoption, and existing ERP/Tally workflows (treat as assumptions until verified with users).
 
 ## Original phase breakdown (retained reference)
 

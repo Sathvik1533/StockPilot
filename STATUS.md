@@ -22,7 +22,7 @@
 
 ## Confirmed product foundation
 
-See `docs/01-product/FOUNDATION_DECISIONS.md`. The initial vertical, primary customer, backend direction, architecture style, WhatsApp use case and build philosophy are confirmed. Detailed market and workflow assumptions remain open.
+See `docs/01-product/FOUNDATION_DECISIONS.md` and `docs/09-delivery/OWNER_DECISION_REGISTER.md` (`DEC-002`, `DEC-003`). The initial vertical, primary customer, backend direction, architecture style, WhatsApp use case, build philosophy, Slice 2 Sales Orders/Reservations, early Public Website milestone, `.NET` boundary-only stance, `n8n` deferral, and parallel customer discovery are confirmed. Detailed market and workflow assumptions remain open until validated with pilot users.
 
 ## Current risks
 

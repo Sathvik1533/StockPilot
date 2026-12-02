@@ -45,6 +45,7 @@ Recommendations are advisory. User approval creates procurement intent. High-ris
 
 ## Provider independence & measurable value gate
 
-- Keep external LLM/OCR providers behind an explicit service interface so no critical operation depends on a single vendor; always provide a deterministic/manual fallback when AI is unavailable.
+- **Lightweight provider boundary (no premature AI gateway):** Wrap LLM/OCR calls behind a small Python service/adapter interface (accepting structured inputs, enforcing timeouts/retries, validating responses with `Pydantic`, and recording `provider`, `model_version`, `token_usage`, and `estimated_cost` per tenant). Avoid introducing a heavy standalone AI gateway or speculative infrastructure unless multi-service traffic later justifies it.
+- Keep deterministic/manual fallbacks working whenever any external AI provider is unavailable or over budget.
 - Never use an LLM where deterministic rules, SQL queries, or simple statistical baselines are sufficient.
 - Before approving any AI feature, document: (1) current manual process, (2) specific cognitive/repetitive pain, (3) why deterministic automation alone is insufficient, (4) AI contribution, (5) required context, (6) deterministic validation strategy, (7) uncertain/unavailable fallback, (8) automatic vs. (9) human-approved actions, and (10) measurable evaluation metrics (e.g., matching/extraction accuracy, human correction rate, time saved — never claimed before measurement).

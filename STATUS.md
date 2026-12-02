@@ -26,7 +26,7 @@ See `docs/01-product/FOUNDATION_DECISIONS.md` and `docs/09-delivery/OWNER_DECISI
 
 ## Current risks
 
-1. Initial customer vertical and buyer are not confirmed.
+1. Initial target segment is selected (textile and fabric wholesalers/distributors), but specific subsegments, buyer personas, operational workflows, and willingness to adopt still require customer validation.
 2. Real MSME data availability and quality are unknown.
 3. Forecasting feasibility depends on history length, data granularity and SKU behaviour.
 4. Warehouse capacity modelling depends on dimensions, units, locations and storage policies.

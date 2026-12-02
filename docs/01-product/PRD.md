@@ -106,6 +106,18 @@ See `PERSONAS_AND_JOURNEYS.md` and `../03-architecture/SECURITY_ARCHITECTURE.md`
 - FR-PO-004: Send supplier communication through an approved channel with delivery status tracking.
 - FR-PO-005: Incoming webhook events are authenticated, deduplicated and processed asynchronously.
 
+### Sales orders and stock reservations
+- FR-ORD-001: Create customer sales orders and check live stock availability (`Available = On-hand - Reserved - Other Holds`).
+- FR-ORD-002: Reserve stock transactionally to prevent concurrent overselling; handle partial availability or backorder status explicitly.
+- FR-ORD-003: Release reservations on order cancellation and convert reservations into stock issues upon fulfilment/dispatch.
+- FR-ORD-004: Incoming supplier stock (`on_order`) must not be treated as physically available stock.
+
+### Risk-based automation and exception handling
+- FR-AUTO-001 (Level 1 — Routine automation): Scheduled imports, routine supplier reminders, syncs, and notifications execute automatically within authorised policies; failures are logged and escalated on repeat.
+- FR-AUTO-002 (Level 2 — AI-assisted processing): Document extraction, product/supplier matching, message interpretation, and anomaly detection are validated deterministically; ambiguous, low-confidence, incomplete, or inconsistent cases route to a visible human exception queue.
+- FR-AUTO-003 (Level 3 — Sensitive decisions): Approving purchase orders, authorising stock corrections, accepting material discrepancies, and financial commitments require explicit authorised human approval.
+- FR-AUTO-004 (Exception queue): Support pending review, failed processing, uncertain extraction, data mismatch, repeated failures, retry, reassignment, rejection, escalation, and resolution with preserved source references and actors.
+
 ### Audit and reporting
 - FR-AUD-001: Record actor, action, entity, timestamp and correlation ID for material business changes.
 - FR-REP-001: Show stockout risk, inventory health, supplier delivery performance and recommendation outcomes.

@@ -26,6 +26,10 @@
 - OCR low confidence.
 - Invalid and oversized files.
 - User retries approval/PO creation.
+- Concurrent sales order reservations preventing oversell.
+- Order cancellation releasing reservations and backorder handling.
+- Workflow exception queue retry, reassignment, and recovery.
+- Regression suite confirming new features preserve existing invariants.
 
 ## Test data
 

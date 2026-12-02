@@ -34,3 +34,18 @@ Use time-based backtesting, not random train/test split for time series. Compare
 ## Human oversight
 
 Recommendations are advisory. User approval creates procurement intent. High-risk or low-evidence suggestions should be suppressed or marked “insufficient data”.
+
+## AI, Software, and Human Responsibility Contract
+
+| Actor | Responsibility | Strict Boundary |
+|---|---|---|
+| **AI** | Understand unstructured text/docs, extract candidate fields, match SKUs/suppliers, summarize anomalies, recommend & explain | Output is an **input**, never an authoritative transaction; confidence scores alone never authorize sensitive actions |
+| **Deterministic Software** | Validate inputs/schemas, enforce permissions & tenant scope, compute availability/reservations, execute ACID transactions, record audit history | Only authorized application services mutate canonical data |
+| **Human** | Verify physical reality, resolve exceptions/ambiguity, set policies, approve Level 3 sensitive actions (PO approvals, stock corrections, discrepancies) | Retains accountability; routine Level 1 tasks should not create unnecessary approval burden |
+
+## Provider independence & measurable value gate
+
+- **Lightweight provider boundary (no premature AI gateway):** Wrap LLM/OCR calls behind a small Python service/adapter interface (accepting structured inputs, enforcing timeouts/retries, validating responses with `Pydantic`, and recording `provider`, `model_version`, `token_usage`, and `estimated_cost` per tenant). Avoid introducing a heavy standalone AI gateway or speculative infrastructure unless multi-service traffic later justifies it.
+- Keep deterministic/manual fallbacks working whenever any external AI provider is unavailable or over budget.
+- Never use an LLM where deterministic rules, SQL queries, or simple statistical baselines are sufficient.
+- Before approving any AI feature, document: (1) current manual process, (2) specific cognitive/repetitive pain, (3) why deterministic automation alone is insufficient, (4) AI contribution, (5) required context, (6) deterministic validation strategy, (7) uncertain/unavailable fallback, (8) automatic vs. (9) human-approved actions, and (10) measurable evaluation metrics (e.g., matching/extraction accuracy, human correction rate, time saved — never claimed before measurement).

@@ -23,7 +23,12 @@
 - StorageLocation(id, warehouse_id, code, capacity type, capacity value, unit)
 - InventoryBalance(id, organization_id, product_id, location_id, on_hand, reserved, version)
 - StockMovement(id, organization_id, product_id, location_id, movement_type, quantity, UOM, source reference, occurred_at, actor)
-- StockReservation(id, product_id, location_id, quantity, status, reference)
+
+### Sales and fulfilment (conceptual)
+- Customer(id, organization_id, name, contact metadata, status)
+- SalesOrder(id, organization_id, customer_id, status, created_at, promised_dispatch_date)
+- SalesOrderItem(id, sales_order_id, product_id, requested_qty, reserved_qty, fulfilled_qty, UOM)
+- StockReservation(id, organization_id, sales_order_item_id, product_id, location_id, quantity, status, reference)
 
 ### Procurement
 - PurchaseOrder(id, organization_id, supplier_id, status, currency, created_at, expected_date, approved_by)
@@ -31,6 +36,10 @@
 - GoodsReceipt(id, purchase_order_id, received_at, status, external_reference)
 - GoodsReceiptLine(id, goods_receipt_id, PO line, accepted_qty, rejected_qty, reason)
 - SupplierDeliveryObservation(id, supplier_product_id, ordered_at, promised_at, received_at, observed_lead_days, quality flags)
+
+### Workflow automation and exceptions
+- WorkflowExecution(id, organization_id, workflow_type, trigger_source, status, correlation_id, idempotency_key, attempts, started_at, finished_at)
+- ExceptionItem(id, organization_id, workflow_execution_id, category, status, reason, source_ref, assigned_role, resolved_by, resolved_at)
 
 ### Data ingestion
 - ImportBatch(id, organization_id, source_type, filename, checksum, status, created_by)
@@ -59,11 +68,23 @@
 9. UOM conversion must be dimensionally valid; do not convert weight to length without explicit business conversion.
 10. Recommendations retain the input snapshot and algorithm/ruleset version used to generate them.
 
-## Inventory position
+## Inventory position and availability
 
-Do not equate on-hand with available stock. Define and display:
-`inventory_position = on_hand + confirmed_incoming - reserved - backordered_or_allocated`
-The exact inclusion of draft/unconfirmed purchase orders must be a configurable, documented policy. Avoid double counting incoming quantities.
+Do not equate on-hand with available stock or treat incoming supplier stock as physically available:
+- **`on_hand`:** Physical units currently held in warehouse locations, derived/reconciled from posted `StockMovement` records.
+- **`reserved`:** Units committed to open/approved `SalesOrder` items via active `StockReservation` records (not yet dispatched).
+- **`other_holds`:** Units temporarily blocked for damage, inspection, or quarantine (`0` when unused).
+- **`available_qty`:** `on_hand - reserved - other_holds` (incoming supplier stock is never included).
+- **`on_order`:** Quantities on approved/sent supplier `PurchaseOrder` lines not yet received.
+- **`in_transit`:** Shipped supplier or inter-warehouse stock not yet received into warehouse `on_hand` (tracked when shipment notices exist).
+- **`dispatched`:** Units issued out for fulfilled `SalesOrder`s via outbound `StockMovement`s (reducing `on_hand` and releasing the matching `reserved` quantity).
+- **`inventory_position`:** `available_qty + confirmed_incoming - backordered_or_allocated` (where `confirmed_incoming` comes from `on_order` / `in_transit` per documented policy without double counting).
+
+## Concurrency, idempotency, and schema standard
+
+- **Idempotency** prevents the same logical operation (retried button click, duplicate webhook) from applying twice (`IdempotencyRecord`).
+- **Concurrency control** prevents simultaneous requests from overselling or corrupting balances (`SELECT ... FOR UPDATE` row locking or optimistic `version` checks inside `@transaction.atomic`). Never approve or reserve a sales order from a stale stock read.
+- **15-point entity standard (before writing migrations):** Document business purpose, owning module, primary identity, relationships, required fields, uniqueness/integrity constraints, validation, derived values, state transitions, transaction boundaries, concurrency risks, idempotency, audit requirements, failure/retry behaviour, and test cases.
 
 ## Capacity model
 

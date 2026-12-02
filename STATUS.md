@@ -1,9 +1,9 @@
 # Project Status
 
-**Overall status:** Product foundation confirmed; discovery and PRD refinement  
-**Release:** 0.1.0 — specification baseline  
-**Implementation:** Not started  
-**Last updated:** 2026-12-01
+**Overall status:** Product foundation confirmed; consolidated direction reconciled (`0.2.1`)  
+**Release:** 0.2.1 — consolidated specification baseline  
+**Implementation:** Not started (application code not yet created)  
+**Last updated:** 2026-12-02
 
 ## Current state
 
@@ -22,11 +22,11 @@
 
 ## Confirmed product foundation
 
-See `docs/01-product/FOUNDATION_DECISIONS.md`. The initial vertical, primary customer, backend direction, architecture style, WhatsApp use case and build philosophy are confirmed. Detailed market and workflow assumptions remain open.
+See `docs/01-product/FOUNDATION_DECISIONS.md` and `docs/09-delivery/OWNER_DECISION_REGISTER.md` (`DEC-002`, `DEC-003`). The initial vertical, primary customer, backend direction, architecture style, WhatsApp use case, build philosophy, Slice 2 Sales Orders/Reservations, early Public Website milestone, `.NET` boundary-only stance, `n8n` deferral, and parallel customer discovery are confirmed. Detailed market and workflow assumptions remain open until validated with pilot users.
 
 ## Current risks
 
-1. Initial customer vertical and buyer are not confirmed.
+1. Initial target segment is selected (textile and fabric wholesalers/distributors), but specific subsegments, buyer personas, operational workflows, and willingness to adopt still require customer validation.
 2. Real MSME data availability and quality are unknown.
 3. Forecasting feasibility depends on history length, data granularity and SKU behaviour.
 4. Warehouse capacity modelling depends on dimensions, units, locations and storage policies.

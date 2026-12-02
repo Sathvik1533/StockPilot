@@ -20,12 +20,14 @@
 - Warehouse and basic capacity model.
 - CSV/XLSX imports.
 - Inventory ledger and balance view.
+- Sales orders, availability checks, stock reservations and fulfilment.
 - Purchase orders and partial goods receipt.
 - Baseline demand forecast.
 - Supplier lead-time statistics.
 - Deterministic reorder calculation.
 - Recommendation review and approval.
-- Basic dashboard and audit trail.
+- Cross-cutting workflow automation, exception queue and audit trail.
+- Basic dashboard and operational reports.
 - Optional supplier communication pilot after Meta readiness.
 
 ## Explicitly deferred

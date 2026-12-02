@@ -2,7 +2,7 @@
 
 ## Signals
 
-- Structured logs with request/correlation ID.
+- Structured logs with `request_id`, `correlation_id`, and `workflow_execution_id` (plus clear failure reasons and next operator action in exception views).
 - Metrics for API latency/error rate, DB pool, Redis, Celery queue age, task failures, import failures, webhook failures and forecast job duration.
 - Traces across frontend/API/worker/provider boundaries where useful.
 - Business metrics: import correction rate, recommendation acceptance/override, supplier confirmation rate, stockout outcomes and forecast error.

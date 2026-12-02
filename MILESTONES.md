@@ -87,4 +87,6 @@ Milestones are outcome-based. Dates are assigned only after capacity and pilot a
 - UAT with pilot business.
 - Baseline metrics and measurement plan.
 
-**Exit:** `docs/09-delivery/EXIT_CRITERIA.md` satisfied and pilot owner signs off.
+**Exit:** `EXIT_CRITERIA.md` satisfied and pilot owner signs off.
+
+See [`docs/09-delivery/IMPLEMENTATION_ROADMAP.md`](docs/09-delivery/IMPLEMENTATION_ROADMAP.md) for the vertical-slice build sequence.

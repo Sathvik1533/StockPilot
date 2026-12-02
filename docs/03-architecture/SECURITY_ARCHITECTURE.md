@@ -46,3 +46,15 @@
 ## Privacy
 
 Collect only data needed for the workflow. Define retention, access, deletion, consent/notice and incident processes. Assess applicable Indian privacy law and current rules with qualified counsel before commercial launch. Do not treat this document as legal advice.
+
+## Multi-tenant isolation matrix
+
+Every layer must enforce `organization_id` isolation explicitly:
+- **Database queries:** All tenant-owned tables carry `organization_id` (directly or via constrained parent) and queries filter by the authenticated tenant context.
+- **API endpoints:** Derive `organization_id` from authenticated `Membership` on the server; never trust client-supplied tenant IDs.
+- **Permissions:** Role checks (`Owner/Admin`, `Procurement Manager`, `Warehouse Operator`, `Read-only Analyst`) are evaluated per `organization_id` membership on the backend.
+- **Background jobs:** Celery/async tasks carry `organization_id` in task payloads and re-verify tenant ownership before reading or mutating records.
+- **File imports:** CSV/XLSX `ImportBatch` and `ImportRow` staging records are strictly scoped to `organization_id` with no cross-tenant lookup during SKU/supplier matching.
+- **Integrations:** Inbound webhooks and adapters resolve `organization_id` from verified integration credentials/signatures before touching domain services.
+- **Audit events:** `AuditEvent` records `organization_id`, `actor_id`, `correlation_id`, and `workflow_execution_id` and is queryable only within that tenant.
+- **Automated tests:** Include cross-tenant IDOR tests across API endpoints, imports, background jobs, and adapters.

@@ -52,3 +52,12 @@
 ## ADR-012 — 3D is an operational visualization, not decoration
 **Decision:** Use React Three Fiber/Three.js for a warehouse visualization only where the underlying layout/capacity data supports it; always provide 2D alternative.  
 **Consequences:** Premium differentiation with additional performance/accessibility burden.
+
+## ADR-013 — Hybrid automation strategy (custom code + optional low-code)
+**Decision:** Keep all critical business rules, inventory/order invariants, permissions, transactions, idempotency, and concurrency control in custom Django/Python services. Evaluate `n8n` only as an optional low-code orchestrator for non-critical external workflows, and never rely on no-code tools for core invariants.  
+**Alternatives:** Pure custom code everywhere; no-code-first workflow builder; mandatory external workflow engine from Day 1.  
+**Consequences:** Core correctness stays deterministic, testable, and provider-independent; `n8n` is introduced only when an actual external integration workflow justifies it.
+
+## ADR-014 — Separate public marketing website and operational SaaS application
+**Decision:** Maintain distinct product experiences for the public marketing site (Next.js + selective Three.js/R3F hero + lightweight CSS/GSAP storytelling) and the operational SaaS application (fast, accessible, responsive Next.js + shadcn/ui tables, forms, approvals, and exception queues without distracting 3D).  
+**Consequences:** Storytelling does not slow down daily warehouse/procurement work; shared design tokens keep brand consistency while isolating bundle weight.

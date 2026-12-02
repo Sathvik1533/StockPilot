@@ -18,6 +18,11 @@
 | `forecast.completed` | Forecast worker | Recommendation generation |
 | `recommendation.created` | Reorder engine | User notification |
 | `recommendation.approved` | User workflow | Draft PO creation |
+| `sales_order.created` | Sales orders | Availability check, audit |
+| `reservation.created` | Inventory | Reserve stock, update available qty |
+| `reservation.released` | Sales orders | Release reserved stock on cancel |
+| `sales_order.dispatched` | Fulfilment | Issue stock movement, audit |
+| `workflow.exception_raised` | Automation/adapters | Exception queue, operator alert |
 | `integration.delivery_failed` | Integration worker | Retry/alert |
 
 ## Event envelope

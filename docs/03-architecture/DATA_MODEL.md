@@ -23,7 +23,6 @@
 - StorageLocation(id, warehouse_id, code, capacity type, capacity value, unit)
 - InventoryBalance(id, organization_id, product_id, location_id, on_hand, reserved, version)
 - StockMovement(id, organization_id, product_id, location_id, movement_type, quantity, UOM, source reference, occurred_at, actor)
-- StockReservation(id, product_id, location_id, quantity, status, reference)
 
 ### Sales and fulfilment (conceptual)
 - Customer(id, organization_id, name, contact metadata, status)
